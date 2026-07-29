@@ -10,6 +10,12 @@ export default defineNuxtConfig({
     enabled: true
   },
 
+  // Serve the site from a sub-path (e.g. GitHub Pages: /<repo>/).
+  // `BASE_URL` is provided by CI at build time; defaults to "/" for `nuxt dev`.
+  app: {
+    baseURL: process.env.BASE_URL || '/'
+  },
+
   css: ['~/assets/css/main.css'],
 
   routeRules: {

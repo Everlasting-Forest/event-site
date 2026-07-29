@@ -2,6 +2,7 @@
 import { nextTick, onMounted, useTemplateRef } from 'vue'
 
 const cast = useCast()
+const asset = useAsset()
 const carousel = useTemplateRef<{ emblaApi?: { reInit: () => void } }>('carousel')
 
 // embla emits its `init` event before UCarousel attaches the internal listeners
@@ -34,7 +35,7 @@ onMounted(async () => {
       :ui="{ item: 'flex justify-center basis-1/3' }"
     >
       <img
-        :src="item.photo"
+        :src="asset(item.photo)"
         class="rounded-lg"
         width="320"
       >
@@ -45,7 +46,7 @@ onMounted(async () => {
         :key="member.name"
         class="flex flex-col gap-2"
       >
-        <img :src="member.photo">
+        <img :src="asset(member.photo)">
         <p>{{ member.description }}</p>
       </div>
     </div> -->

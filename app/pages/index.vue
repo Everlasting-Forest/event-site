@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const asset = useAsset()
+
 definePageMeta({
   colorMode: 'dark'
 })
@@ -7,7 +9,8 @@ definePageMeta({
 <template>
   <div>
     <UPageHero
-      class="bg-[url(/img/banner.webp)] bg-cover h-dvh"
+      class="bg-cover h-dvh"
+      :style="{ backgroundImage: `url('${asset('/img/banner.webp')}')` }"
     />
 
     <UPageSection

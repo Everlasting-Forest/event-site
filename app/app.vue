@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
+const asset = useAsset()
+
 useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: asset('/favicon.ico') }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -18,7 +20,7 @@ const title = 'Everlasting Forest'
 useSeoMeta({
   title,
   ogTitle: title,
-  ogImage: '/img/logo.webp'
+  ogImage: asset('/img/logo.webp')
 })
 
 const navItems = computed <NavigationMenuItem[]> (() => [
@@ -55,7 +57,11 @@ const navItems = computed <NavigationMenuItem[]> (() => [
     <UHeader>
       <template #title>
         <div class="flex gap-2 place-items-center">
-          <img src="/img/logo.webp" width="60" height="60" />
+          <img
+            :src="asset('/img/logo.webp')"
+            width="60"
+            height="60"
+          >
           <h1 class="font-bold text-xl">
             Everlasting Forest
           </h1>
