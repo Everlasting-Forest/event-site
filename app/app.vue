@@ -56,7 +56,9 @@ const navItems = computed <NavigationMenuItem[]> (() => [
       <template #title>
         <div class="flex gap-2 place-items-center">
           <img src="/img/logo.webp" width="60" height="60" />
-          <h1 class="font-bold text-xl">Everlasting Forest</h1>
+          <h1 class="font-bold text-xl">
+            Everlasting Forest
+          </h1>
         </div>
       </template>
       <template #right>
