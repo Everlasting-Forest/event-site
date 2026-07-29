@@ -38,7 +38,9 @@ definePageMeta({
       <div class="w-full flex gap-4 place-items-center justify-center">
         <UCard class="w-1/3 text-center" variant="soft">
           <template #header>
-            <h1 class="text-brand-200 text-pretty font-semibold">挑戦者</h1>
+            <h1 class="text-brand-200 text-pretty font-semibold">
+              挑戦者
+            </h1>
           </template>
           <p>挑戦者の参加方法</p>
           <p>挑戦者の参加方法</p>
@@ -46,7 +48,9 @@ definePageMeta({
         </UCard>
         <UCard class="w-1/3 text-center" variant="soft">
           <template #header>
-            <h1 class="text-brand-200 text-pretty font-semibold">一般</h1>
+            <h1 class="text-brand-200 text-pretty font-semibold">
+              一般
+            </h1>
           </template>
           <p>一般席の参加方法</p>
           <p>一般席の参加方法</p>
@@ -55,15 +59,7 @@ definePageMeta({
       </div>
     </div>
 
-    <UPageSection
-      id="cast"
-      class="h-dvh"
-      :ui="{ container: 'place-items-center place-content-center' }"
-    >
-      <h1 class="text-2xl text-pretty font-semibold text-highlighted">
-        キャスト
-      </h1>
-    </UPageSection>
+    <CastComponent />
 
     <UPageCard
       id="rules"
