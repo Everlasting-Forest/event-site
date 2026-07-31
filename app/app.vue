@@ -73,6 +73,10 @@ const navItems = computed <NavigationMenuItem[]> (() => [
     </UHeader>
 
     <UMain>
+      <div
+        class="w-full h-dvh fixed -z-50 bg-cover bg-no-repeat bg-center"
+        :style="{ backgroundImage: `url('${asset('/img/bg.svg')}')` }"
+      />
       <NuxtPage />
     </UMain>
 
