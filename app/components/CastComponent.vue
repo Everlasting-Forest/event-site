@@ -3,15 +3,38 @@ import { nextTick, onMounted, useTemplateRef } from 'vue'
 
 const cast = useCast()
 const asset = useAsset()
-const carousel = useTemplateRef<{ emblaApi?: { reInit: () => void } }>('carousel')
+const previewCarousel = useTemplateRef<{ emblaApi?: { reInit: () => void } }>('previewCarousel')
+const fullCarousel = useTemplateRef<{ emblaApi?: { reInit: () => void } }>('fullCarousel')
 
-// embla emits its `init` event before UCarousel attaches the internal listeners
-// that track canScrollNext/canScrollPrev, so the arrows stay disabled until a
-// later select/reInit event happens. Force a reInit on mount (listeners are
-// attached by then) so the arrow state syncs right away.
+const castOpen = ref(false)
+const clickedIndex = ref(0)
+
+// The full carousel is inside the modal and only mounts once it opens, so wait
+// for its embla API before driving it.
+async function waitForFullCarousel() {
+  for (let i = 0; i < 60; i++) {
+    await nextTick()
+    if (fullCarousel.value?.emblaApi) {
+      return
+    }
+    await new Promise(resolve => setTimeout(resolve, 16))
+  }
+}
+
+async function openFullCarousel(index: number) {
+  clickedIndex.value = index
+  castOpen.value = true
+  await waitForFullCarousel()
+  // embla fires `init` before UCarousel attaches the listeners that track
+  // canScrollNext/canScrollPrev, so the arrows start disabled. A reInit syncs
+  // them; it preserves the current position (set via :start-index).
+  fullCarousel.value?.emblaApi?.reInit()
+}
+
+// Same arrow-state fix for the preview carousel on first paint.
 onMounted(async () => {
   await nextTick()
-  carousel.value?.emblaApi?.reInit()
+  previewCarousel.value?.emblaApi?.reInit()
 })
 </script>
 
@@ -24,31 +47,58 @@ onMounted(async () => {
       キャスト
     </h1>
     <UCarousel
-      ref="carousel"
-      v-slot="{ item }"
+      ref="previewCarousel"
+      v-slot="{ item, index }"
       loop
       arrows
-      class="w-full bg-brand-600/20 p-8 rounded-lg"
+      class="w-full"
       :autoplay="{ delay: 2000 }"
       wheel-gestures
       :items="cast"
-      :ui="{ item: 'flex justify-center basis-1/3' }"
+      :ui="{ item: 'flex justify-center basis-1/3 self-center' }"
     >
       <img
         :src="asset(item.photo)"
-        class="rounded-lg"
+        class="rounded-lg cursor-pointer"
         width="320"
+        @click="openFullCarousel(index)"
       >
     </UCarousel>
-    <!-- <div class="grid grid-cols-4 gap-8">
-      <div
-        v-for="member in cast"
-        :key="member.name"
-        class="flex flex-col gap-2"
-      >
-        <img :src="asset(member.photo)">
-        <p>{{ member.description }}</p>
-      </div>
-    </div> -->
+
+    <UModal
+      v-model:open="castOpen"
+      fullscreen
+      :ui="{ content: 'bg-elevated/70' }"
+    >
+      <template #content>
+        <div class="relative grid h-dvh w-full place-items-center p-4">
+          <UButton
+            icon="i-lucide-x"
+            color="neutral"
+            variant="link"
+            size="xl"
+            class="absolute inset-e-4 top-4 z-20"
+            aria-label="Close"
+            @click="castOpen = false"
+          />
+          <UCarousel
+            ref="fullCarousel"
+            v-slot="{ item }"
+            loop
+            arrows
+            wheel-gestures
+            :start-index="clickedIndex"
+            :items="cast"
+            :ui="{ item: 'flex justify-center basis-full' }"
+            class="w-full max-w-5xl"
+          >
+            <img
+              :src="asset(item.photo)"
+              class="max-h-[85vh] w-auto rounded-lg object-contain"
+            >
+          </UCarousel>
+        </div>
+      </template>
+    </UModal>
   </UPageSection>
 </template>

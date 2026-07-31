@@ -9,7 +9,7 @@ definePageMeta({
 <template>
   <div>
     <UPageHero
-      class="bg-cover h-dvh"
+      class="bg-contain bg-no-repeat h-dvh"
       :style="{ backgroundImage: `url('${asset('/img/banner.webp')}')` }"
     />
 
