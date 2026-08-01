@@ -55,7 +55,7 @@ onMounted(async () => {
       :autoplay="{ delay: 2000 }"
       wheel-gestures
       :items="cast"
-      :ui="{ item: 'flex justify-center basis-1/3 self-center' }"
+      :ui="{ item: 'flex justify-center lg:basis-1/3 self-center' }"
     >
       <img
         :src="asset(item.photo)"
@@ -89,13 +89,15 @@ onMounted(async () => {
             wheel-gestures
             :start-index="clickedIndex"
             :items="cast"
-            :ui="{ item: 'flex justify-center basis-full' }"
-            class="w-full max-w-5xl"
+            :ui="{ item: 'flex justify-center basis-full self-center' }"
+            class="w-full max-w-5xl relative"
           >
-            <img
-              :src="asset(item.photo)"
-              class="max-h-[85vh] w-auto rounded-lg object-contain"
-            >
+            <div class="cast-full" :data-comment="[item.description]">
+              <img
+                :src="asset(item.photo)"
+                class="max-h-[85vh] w-auto rounded-lg object-contain"
+              >
+            </div>
           </UCarousel>
         </div>
       </template>

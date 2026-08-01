@@ -3,57 +3,57 @@ export function useCast() {
     {
       name: '狐火葵',
       photo: '/img/cast/aoi.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'Helena',
       photo: '/img/cast/helena.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'Nerva Libra',
       photo: '/img/cast/libra.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'ルカ・クラスヌィ',
       photo: '/img/cast/luca-f.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'ムートン',
       photo: '/img/cast/muton.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: '叢雲ナギ',
       photo: '/img/cast/nagi.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'Nightingale',
       photo: '/img/cast/nightingale.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'ロン・リストア',
       photo: '/img/cast/ron1.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'セラ・ノクティア',
       photo: '/img/cast/sera.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'テラノア',
       photo: '/img/cast/teranoa.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     },
     {
       name: 'アストラ・ヴェリタス',
       photo: '/img/cast/veritas.webp',
-      description: ''
+      description: '一言あいうえおかきくけこさしすせそ'
     }
   ]
 }

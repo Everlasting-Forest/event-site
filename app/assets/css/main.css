@@ -32,3 +32,14 @@
 html {
   scroll-behavior: smooth;
 }
+
+.cast-full::after {
+  content: attr(data-comment);
+  position: absolute;
+  text-shadow: 0 0 5px blue;
+  font-size: 1.2rem;
+  width: 100%;
+  z-index: 10;
+  bottom: 1.5rem;
+  margin-left: 4rem;
+}
