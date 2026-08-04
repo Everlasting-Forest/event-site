@@ -27,31 +27,31 @@ useSeoMeta({
 const navItems = computed <NavigationMenuItem[]> (() => [
   {
     label: 'ホーム',
-    to: asset('/'),
+    to: '/',
     value: 'home',
     class: 'mx-2 place-content-center'
   },
   {
     label: '参加方法',
-    to: asset('/join'),
+    to: '/join',
     value: 'join',
     class: 'mx-2 place-content-center'
   },
   {
     label: 'キャスト',
-    to: asset('/cast'),
+    to: '/cast',
     value: 'cast',
     class: 'mx-2 place-content-center'
   },
   {
     label: '注意事項',
-    to: asset('/rules'),
+    to: '/rules',
     value: 'rules',
     class: 'mx-2 place-content-center'
   },
   {
     label: '記録',
-    to: asset('/records'),
+    to: '/records',
     value: 'records',
     class: 'mx-2 place-content-center'
   }
