@@ -11,3 +11,7 @@ export function useAsset() {
 
   return (path: string) => `${base}${path}`
 }
+
+export function useActivePage() {
+  return ref('home')
+}

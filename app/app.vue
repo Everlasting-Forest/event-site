@@ -2,6 +2,7 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const asset = useAsset()
+const activePage = useActivePage()
 
 useHead({
   meta: [
@@ -26,35 +27,40 @@ useSeoMeta({
 const navItems = computed <NavigationMenuItem[]> (() => [
   {
     label: 'ホーム',
-    to: '#home',
-    class: 'mx-2'
+    to: asset('/'),
+    value: 'home',
+    class: 'mx-2 place-content-center'
   },
   {
     label: '参加方法',
-    to: '#join',
-    class: 'mx-2'
+    to: asset('/join'),
+    value: 'join',
+    class: 'mx-2 place-content-center'
   },
   {
     label: 'キャスト',
-    to: '#cast',
-    class: 'mx-2'
+    to: asset('/cast'),
+    value: 'cast',
+    class: 'mx-2 place-content-center'
   },
   {
     label: '注意事項',
-    to: '#rules',
-    class: 'mx-2'
+    to: asset('/rules'),
+    value: 'rules',
+    class: 'mx-2 place-content-center'
   },
   {
     label: '記録',
-    to: '#records',
-    class: 'mx-2'
+    to: asset('/records'),
+    value: 'records',
+    class: 'mx-2 place-content-center'
   }
 ])
 </script>
 
 <template>
   <UApp>
-    <UHeader>
+    <UHeader mode="slideover">
       <template #title>
         <div class="flex gap-2 place-items-center">
           <img
@@ -67,8 +73,19 @@ const navItems = computed <NavigationMenuItem[]> (() => [
           </h1>
         </div>
       </template>
-      <template #right>
-        <UNavigationMenu color="neutral" :items="navItems" />
+      <UNavigationMenu
+        v-model="activePage"
+        :items="navItems"
+        color="secondary"
+      />
+      <template #body>
+        <UNavigationMenu
+          v-model="activePage"
+          :items="navItems"
+          color="secondary"
+          orientation="vertical"
+          class="-mx-2.5"
+        />
       </template>
     </UHeader>
 
