@@ -31,13 +31,14 @@ async function openFullCarousel(index: number) {
   fullCarousel.value?.emblaApi?.reInit()
 }
 
-const activeCast = ref<string[]>([])
+const activeCast = ref<string[] | null>(null)
 
 onMounted(() => {
   const params = new URLSearchParams(window.location.search)
-  const active = params.get('active') ?? ''
-  activeCast.value = active.split(',')
-  console.log(activeCast)
+  const active = params.get('active')
+  if (active !== null) {
+    activeCast.value = active.split(',')
+  }
 })
 </script>
 
@@ -53,7 +54,7 @@ onMounted(() => {
           class="rounded-lg cursor-pointer"
           :src="asset(item.photo)"
           width="240"
-          :style="{ filter: `grayscale(${activeCast.includes(item.name) ? 0 : 1})` }"
+          :style="{ filter: `grayscale(${activeCast && !activeCast.includes(item.name) ? 1 : 0})` }"
           @click="openFullCarousel(index)"
         >
       </div>
