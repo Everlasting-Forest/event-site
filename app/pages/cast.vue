@@ -49,7 +49,6 @@ const activeCast = computed<string[] | null>(() => {
 </script>
 
 <template>
-  <!-- <CastComponent /> -->
   <UPageSection :ui="{ container: 'place-items-center place-content-center' }">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
       <div
