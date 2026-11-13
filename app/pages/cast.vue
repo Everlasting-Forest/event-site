@@ -31,14 +31,20 @@ async function openFullCarousel(index: number) {
   fullCarousel.value?.emblaApi?.reInit()
 }
 
-const activeCast = ref<string[] | null>(null)
-
-onMounted(() => {
-  const params = new URLSearchParams(window.location.search)
-  const active = params.get('active')
-  if (active !== null) {
-    activeCast.value = active.split(',')
+// Derive the active cast list reactively from the router instead of reading
+// `window.location.search` in `onMounted`. On the statically generated site,
+// Nuxt's hydration briefly rewrites the URL to the prerendered (query-less)
+// path before restoring it, so `window.location.search` is still empty while
+// `onMounted` runs. See nuxt/nuxt#35355 (fixed in Nuxt >= 4.5.0).
+// Without the parameter (or while the query is not restored yet) every cast
+// member is treated as active.
+const route = useRoute()
+const activeCast = computed<string[] | null>(() => {
+  const active = route.query.active
+  if (active == null) {
+    return null
   }
+  return (Array.isArray(active) ? active.join(',') : active).split(',')
 })
 </script>
 
