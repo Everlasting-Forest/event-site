@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { nextTick, onMounted, useTemplateRef } from 'vue'
 
 const cast = useCast()
