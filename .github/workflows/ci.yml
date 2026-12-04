@@ -46,6 +46,7 @@ jobs:
   deploy:
     needs: ci
     runs-on: ubuntu-latest
+    if: github.ref_name == 'main'
     permissions:
       pages: write
       id-token: write
