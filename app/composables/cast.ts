@@ -37,8 +37,8 @@ export function useCast() {
     },
     {
       name: 'ロン・リストア',
-      photo: '/img/cast/ron1.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      photo: '/img/cast/ron.webp',
+      description: '貴方と心に残る、忘れ得ぬ記憶を。'
     },
     {
       name: 'セラ・ノクティア',
