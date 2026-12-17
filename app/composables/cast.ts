@@ -13,12 +13,12 @@ export function useCast() {
     {
       name: 'Nerva Libra',
       photo: '/img/cast/libra.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      description: '私のおすすめの本？そうねぇ、この本なんてどう？…あら？あの本はここではなかったかしら…？'
     },
     {
       name: 'ルカ・クラスヌィ',
-      photo: '/img/cast/luca-f.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      photo: '/img/cast/luca.webp',
+      description: '俺と友達になってほしいんだ！'
     },
     {
       name: 'ムートン',
@@ -53,7 +53,7 @@ export function useCast() {
     {
       name: 'アストラ・ヴェリタス',
       photo: '/img/cast/veritas.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      description: '時間は有限だ。有意義な会話をできることを期待してる。'
     }
   ]
 }
