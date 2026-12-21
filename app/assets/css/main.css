@@ -33,13 +33,21 @@ html {
   scroll-behavior: smooth;
 }
 
+.cast-full {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .cast-full::after {
   content: attr(data-comment);
   position: absolute;
+  display: block;
   text-shadow: 0 0 5px blue;
   font-size: 1.2rem;
-  width: 100%;
+  inset-inline: 0;
   z-index: 10;
   bottom: 1.5rem;
-  margin-left: 4rem;
+  text-align: center;
 }
