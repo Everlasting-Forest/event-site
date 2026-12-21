@@ -23,7 +23,7 @@ export function useCast() {
     {
       name: 'ムートン',
       photo: '/img/cast/muton.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      description: '今は人間さんの夢の中でお昼寝中…君の夢にも遊びに行きたいなぁ。'
     },
     {
       name: '叢雲ナギ',
@@ -33,7 +33,7 @@ export function useCast() {
     {
       name: 'Nightingale',
       photo: '/img/cast/nightingale.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      description: 'わたくしはただ美しいものを愛したいだけ'
     },
     {
       name: 'ロン・リストア',

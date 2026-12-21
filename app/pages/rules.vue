@@ -6,10 +6,11 @@ activePage.value = 'rules'
 <template>
   <UPageCard
     spotlight
+    variant="soft"
     :ui="{ container: 'place-items-center place-content-center' }"
   >
     <h1 class="text-2xl text-pretty font-semibold text-highlighted">
-      注意事項
+      とある教授からの指示
     </h1>
     <ul class="list-disc">
       <li>公序良俗に反する行為はしないでください。</li>

@@ -14,12 +14,15 @@ activePage.value = 'join'
     >
       <template #header>
         <h1 class="text-brand-200 text-pretty font-semibold">
-          挑戦者
+          当選枠の入場方法
         </h1>
       </template>
-      <p>挑戦者の参加方法</p>
-      <p>挑戦者の参加方法</p>
-      <p>挑戦者の参加方法</p>
+      <ol>
+        <li>リポストキャンペーンツイートに参加してください</li>
+        <li>当選者にはDMが届きますのでご確認ください</li>
+        <li>chiaki_evにフレンド申請をお送りください</li>
+        <li>22:00になりましたら、リクエストインバイトをお送りください</li>
+      </ol>
     </UCard>
     <UCard
       class="w-2/3 text-center"
@@ -27,12 +30,13 @@ activePage.value = 'join'
     >
       <template #header>
         <h1 class="text-brand-200 text-pretty font-semibold">
-          一般
+          一般枠の入場方法
         </h1>
       </template>
-      <p>一般席の参加方法</p>
-      <p>一般席の参加方法</p>
-      <p>一般席の参加方法</p>
+      <ol>
+        <li>グループ「Everlasting Forest」に参加してください</li>
+        <li>22:00になりましたら上記のグループのインスタンスが開かれますのでご参加ください</li>
+      </ol>
     </UCard>
   </UPageSection>
 </template>
