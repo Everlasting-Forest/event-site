@@ -43,7 +43,7 @@ export function useCast() {
     {
       name: 'セラ・ノクティア',
       photo: '/img/cast/sera.webp',
-      description: '一言あいうえおかきくけこさしすせそ'
+      description: 'わたしと一緒におしゃべりしよ！この森に来た旅人さんは、もう群れの仲間だよ'
     },
     {
       name: 'テラノア',
