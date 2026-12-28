@@ -18,6 +18,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  vue: {
+    vapor: true
+  },
+
   routeRules: {
     '/': { prerender: true }
   },

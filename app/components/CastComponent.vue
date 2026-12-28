@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { nextTick, onMounted, useTemplateRef } from 'vue'
 
 const cast = useCast()
@@ -92,7 +92,10 @@ onMounted(async () => {
             :ui="{ item: 'flex justify-center basis-full self-center' }"
             class="w-full max-w-5xl relative"
           >
-            <div class="cast-full" :data-comment="[item.description]">
+            <div
+              class="cast-full"
+              :data-comment="[item.description]"
+            >
               <img
                 :src="asset(item.photo)"
                 class="max-h-[85vh] w-auto rounded-lg object-contain"

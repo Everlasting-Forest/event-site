@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup vapor lang="ts">
 const asset = useAsset()
 
 definePageMeta({
@@ -9,7 +9,7 @@ definePageMeta({
 <template>
   <div>
     <UPageHero
-      class="bg-contain bg-no-repeat bg-center bg-origin-border h-dvh"
+      class="bg-contain bg-no-repeat bg-top bg-origin-border h-dvh"
       :style="{ backgroundImage: `url('${asset('/img/banner.webp')}')` }"
     />
 

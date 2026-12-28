@@ -1,4 +1,4 @@
-<template>
+<template vapor>
   <svg
     width="1020"
     height="200"
